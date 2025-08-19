@@ -1,8 +1,8 @@
 <?php
 
 declare(strict_types=1);
- ini_set('display_errors',1);
- error_reporting(E_ALL);
+//  ini_set('display_errors',1);
+//  error_reporting(E_ALL);
  use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Server\RequestHandlerInterface as RequestHandler;
@@ -21,7 +21,6 @@ $jwtMiddleware = new JwtMiddleware();
 $app->options('/{routes:.+}', function(Request $request, Response $response) {
     $origin = $request->getHeaderLine('Origin');
 
-    // Allow only your frontend
     if ($origin === 'http://localhost:8080') {
         $response = $response
             ->withHeader('Access-Control-Allow-Origin', $origin)
@@ -38,7 +37,6 @@ $app->add(function (Request $request, RequestHandler $handler): Response {
 
     $origin = $request->getHeaderLine('Origin');
 
-    // Allow only your frontend
     if ($origin === 'http://localhost:8080') {
         $response = $response
             ->withHeader('Access-Control-Allow-Origin', $origin)
@@ -49,6 +47,8 @@ $app->add(function (Request $request, RequestHandler $handler): Response {
 
     return $response;
 });
+
+
 
 $app->post('/api/v1/register', [Repositories\UserRepository::class, 'create']);
 $app->post('/api/v1/login', [Repositories\UserRepository::class,'login']);
